@@ -6,6 +6,11 @@ import io.quarkus.runtime.annotations.QuarkusMain;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Entrypoint Quarkus pour le service de domaine du Product Registry.
+ * Fournit une classe interne implémentant {@link QuarkusApplication} afin
+ * d'exécuter l'application en mode Quarkus et attendre la fin du processus
+ * (live coding / dev mode).
  */
 
 @QuarkusMain

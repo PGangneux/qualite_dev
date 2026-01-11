@@ -29,6 +29,10 @@ import org.ormi.priv.tfa.orderflow.kernel.product.views.ProductView.ProductViewE
 
 /**
  * TODO: Complete Javadoc
+ *
+ * MapStruct mapper pour convertir une projection {@link ProductView} vers
+ * son DTO contractuel {@link ProductViewDto} et vice-versa. Inclut des mappers
+ * imbriqués pour les événements et références de catalogues.
  */
 
 @Mapper(componentModel = "cdi", builder = @Builder(disableBuilder = false), uses = {

@@ -15,6 +15,10 @@ import jakarta.inject.Inject;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Service de lecture qui expose des opérations pour rechercher et récupérer
+ * des vues produits. Fournit également des flux d'événements produits via
+ * un {@link io.smallrye.mutiny.Multi} pour permettre le streaming SSE/Realtime.
  */
 
 @ApplicationScoped

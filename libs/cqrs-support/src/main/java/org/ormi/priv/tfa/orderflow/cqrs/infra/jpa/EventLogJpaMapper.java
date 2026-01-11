@@ -14,6 +14,10 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * MapStruct mapper pour convertir un {@link EventEnvelope} en
+ * {@link EventLogEntity}. Utilise MapStruct avec expressions pour mapper
+ * les champs et sérialiser le payload en JSON via ObjectMapper.
  */
 
 @Mapper(
@@ -30,17 +34,17 @@ public interface EventLogJpaMapper {
     @Mapping(target = "eventVersion", expression = "java(resolveEventVersion(envelope.event()))")
     @Mapping(target = "occurredAt", expression = "java(envelope.timestamp())")
     @Mapping(target = "payload", expression = "java(toJson(envelope.event().payload(), objectMapper))")
-    public EventLogEntity toEntity(EventEnvelope<?> envelope, @Context ObjectMapper objectMapper);
+    public EventLogEntity toEntity(final EventEnvelope<?> envelope, @Context final ObjectMapper objectMapper);
 
-    default String resolveEventType(DomainEvent event) {
+    default String resolveEventType(final DomainEvent event) {
         return event.eventType();
     }
 
-    default int resolveEventVersion(DomainEvent event) {
+    default int resolveEventVersion(final DomainEvent event) {
         return event.version();
     }
 
-    default JsonNode toJson(DomainEventPayload payload, @Context ObjectMapper om) {
+    default JsonNode toJson(final DomainEventPayload payload, @Context final ObjectMapper om) {
         return om.valueToTree(payload);
     }
 }

@@ -13,6 +13,10 @@ import jakarta.ws.rs.QueryParam;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Client REST pour interroger le service de lecture du Product Registry.
+ * Définit les appels HTTP nécessaires pour rechercher des produits et
+ * récupérer une vue produit par identifiant.
  */
 
 @ApplicationScoped

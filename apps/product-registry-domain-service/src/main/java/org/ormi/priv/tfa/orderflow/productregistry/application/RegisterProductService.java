@@ -17,6 +17,11 @@ import jakarta.transaction.Transactional;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Service applicatif qui traite l'enregistrement d'un nouveau produit.
+ * Il vérifie l'unicité du SKU, crée l'agrégat, persiste l'objet métier,
+ * append l'événement de type ProductRegistered dans l'Event Log et publie
+ * une entrée dans l'Outbox pour livraison asynchrone.
  */
 
 @ApplicationScoped
@@ -52,7 +57,7 @@ public class RegisterProductService {
         // Appends event to the log
         final EventLogEntity persistedEvent = eventLog.append(evt);
         // Publish outbox
-        outbox.publish(OutboxEntity.Builder()
+        outbox.publish(OutboxEntity.builder()
                 .sourceEvent(persistedEvent)
                 .build());
         return product.getId();

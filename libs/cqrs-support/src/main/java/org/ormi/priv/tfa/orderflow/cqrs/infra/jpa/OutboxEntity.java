@@ -19,6 +19,11 @@ import lombok.NoArgsConstructor;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Entité JPA représentant l'Outbox (table {@code eventing.outbox}) pour
+ * l'implémentation du pattern Transactional Outbox. Stocke les références
+ * aux événements avec compteur de tentatives et horodatage de prochaine
+ * tentative en cas d'échec.
  */
 
 @Getter
@@ -44,14 +49,14 @@ public class OutboxEntity {
     @JoinColumn(name = "event_id", nullable = false, updatable = false, columnDefinition = "bigint")
     private EventLogEntity sourceEvent;
 
-    public static OutboxEntityBuilder Builder() {
+    public static OutboxEntityBuilder builder() {
         return new OutboxEntityBuilder();
     }
 
     public static class OutboxEntityBuilder {
         private EventLogEntity sourceEvent;
 
-        public OutboxEntityBuilder sourceEvent(EventLogEntity evt) {
+        public OutboxEntityBuilder sourceEvent(final EventLogEntity evt) {
             this.sourceEvent = evt;
             return this;
         }

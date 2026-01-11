@@ -30,6 +30,11 @@ import jakarta.ws.rs.core.UriInfo;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Resource REST exposant les commandes du Product Registry (côté écriture).
+ * Transforme les DTOs entrantes en commandes métier et délègue aux services
+ * applicatifs (register, update, retire). Renvoie des réponses HTTP
+ * cohérentes (created, no-content, bad-request).
  */
 
 @Path("/products")

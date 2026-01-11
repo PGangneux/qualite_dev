@@ -13,6 +13,10 @@ import jakarta.transaction.Transactional;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Implémentation JPA du référentiel Event Log utilisant Panache. Responsable
+ * de l'append d'événements immuables dans la table {@code eventing.event_log}
+ * pour l'event sourcing.
  */
 
 @ApplicationScoped
@@ -23,7 +27,7 @@ public class JpaEventLogRepository implements PanacheRepository<EventLogEntity>,
     private final ObjectMapper objectMapper;
 
     @Inject
-    public JpaEventLogRepository(EventLogJpaMapper mapper, ObjectMapper objectMapper) {
+    public JpaEventLogRepository(final EventLogJpaMapper mapper, final ObjectMapper objectMapper) {
         this.mapper = mapper;
         this.objectMapper = objectMapper;
     }

@@ -6,6 +6,10 @@ import io.quarkus.runtime.annotations.QuarkusMain;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Entrypoint Quarkus pour le service de lecture du Product Registry.
+ * Démarre l'application Quarkus dédiée aux projections/lectures et maintient
+ * le processus en attente pour le mode dev.
  */
 
 @QuarkusMain

@@ -10,6 +10,10 @@ import org.ormi.priv.tfa.orderflow.kernel.product.ProductEventV1.ProductRetired;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Wrapper d'enveloppes typées pour les événements ProductEventV1. Fournit
+ * des classes concrètes pour chaque type d'événement (ProductRegisteredEnvelope,
+ * ProductRetiredEnvelope, etc.) afin d'exploiter le pattern matching Java.
  */
 
 public abstract class ProductEventV1Envelope<E extends ProductEventV1> extends EventEnvelope<E> {

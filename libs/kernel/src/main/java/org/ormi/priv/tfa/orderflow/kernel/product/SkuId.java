@@ -4,6 +4,10 @@ import jakarta.validation.constraints.NotNull;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Value object représentant un SKU (Stock Keeping Unit) avec validation
+ * du format. Le format attendu est {@code AAA-12345} (3 lettres en majuscule
+ * suivies d'un tiret et de 5 chiffres).
  */
 
 public record SkuId(@NotNull String value) {

@@ -7,6 +7,11 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * DTO utilisé par l'API du front pour exprimer des opérations de mise à jour
+ * sur un produit. Supporte un tableau d'opérations typées (mise à jour du
+ * nom, mise à jour de la description) afin de composer plusieurs changements
+ * dans une seule requête.
  */
 
 public record UpdateProductDto(String id, UpdateOperation[] operations) {

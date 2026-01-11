@@ -22,6 +22,11 @@ import lombok.Setter;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Entité JPA représentant la table {@code eventing.event_log} pour le
+ * stockage immuable et append-only des événements de domaine. Chaque ligne
+ * contient les métadonnées de l'agrégat, le type d'événement et sa charge
+ * utile sérialisée en JSON.
  */
 
 @Getter

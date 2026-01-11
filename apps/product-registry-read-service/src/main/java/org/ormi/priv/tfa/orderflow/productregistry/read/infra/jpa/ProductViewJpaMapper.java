@@ -21,6 +21,12 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * MapStruct mapper pour sérialiser/désérialiser les parties JSON de la
+ * projection {@link org.ormi.priv.tfa.orderflow.kernel.product.views.ProductView}
+ * lors de la conversion vers/depuis l'entité JPA {@link ProductViewEntity}.
+ * Fournit des helpers pour convertir les listes d'événements et de refs
+ * de catalogues en JsonNode via {@link com.fasterxml.jackson.databind.ObjectMapper}.
  */
 
 @Mapper(

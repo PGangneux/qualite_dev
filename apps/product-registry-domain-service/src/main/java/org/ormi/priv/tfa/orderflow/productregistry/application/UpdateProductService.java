@@ -18,6 +18,11 @@ import jakarta.transaction.Transactional;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Service applicatif traitant les commandes de mise à jour de produit
+ * (nom et description). Pour chaque modification, il réalise la modification
+ * sur l'agrégat, enregistre l'état, append l'événement au journal et publie
+ * l'entrée correspondante dans l'outbox pour propagation asynchrone.
  */
 
 @ApplicationScoped
@@ -49,7 +54,7 @@ public class UpdateProductService {
         final EventLogEntity persistedEvent = eventLog.append(event);
         // Publish event to outbox
         outbox.publish(
-            OutboxEntity.Builder()
+            OutboxEntity.builder()
                 .sourceEvent(persistedEvent)
                 .build()
         );
@@ -66,7 +71,7 @@ public class UpdateProductService {
         final EventLogEntity persistedEvent = eventLog.append(event);
         // Publish event to outbox
         outbox.publish(
-            OutboxEntity.Builder()
+            OutboxEntity.builder()
                 .sourceEvent(persistedEvent)
                 .build()
         );

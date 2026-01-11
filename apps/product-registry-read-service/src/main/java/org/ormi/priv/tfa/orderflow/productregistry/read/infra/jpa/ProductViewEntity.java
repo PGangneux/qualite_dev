@@ -23,6 +23,10 @@ import lombok.Setter;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Entité JPA représentant la table {@code read_product_registry.product_view}
+ * pour la projection de lecture du produit. Stocke les données dénormalisées
+ * et les listes d'événements et de catalogues en format JSON.
  */
 
 @Getter

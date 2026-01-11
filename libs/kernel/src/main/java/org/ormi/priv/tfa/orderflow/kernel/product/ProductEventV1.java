@@ -7,6 +7,10 @@ import org.ormi.priv.tfa.orderflow.kernel.Product;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Interface scellée regroupant les événements de domaine v1 du produit
+ * (ProductRegistered, ProductRetired, ProductNameUpdated, ProductDescriptionUpdated).
+ * Implique un contrat d'événement avec payload associé.
  */
 
 public sealed interface ProductEventV1 extends DomainEvent {

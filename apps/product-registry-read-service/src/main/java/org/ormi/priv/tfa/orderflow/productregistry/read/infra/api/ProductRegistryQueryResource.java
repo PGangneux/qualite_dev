@@ -23,6 +23,10 @@ import jakarta.ws.rs.core.MediaType;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Resource REST exposant les requêtes de lecture (query side) du Product
+ * Registry. Fournit les endpoints pour récupérer un produit par id, lister
+ * avec pagination et filtrer par motif de SKU.
  */
 
 @Path("/products")
@@ -54,7 +58,7 @@ public class ProductRegistryQueryResource {
         // TODO: Validation [Exercice 5]
         final SearchPaginatedResult result = readProductService.searchProducts(sku, page, size);
         final PaginatedProductListDto list = new PaginatedProductListDto(result.page().stream()
-                .map(view -> ProductSummary.Builder()
+                .map(view -> ProductSummary.builder()
                         .id(view.getId())
                         .skuId(view.getSkuId())
                         .name(view.getName())

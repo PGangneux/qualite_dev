@@ -23,6 +23,11 @@ import jakarta.enterprise.context.ApplicationScoped;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Projecteur chargé de transformer les événements V1 du produit en
+ * projections {@link org.ormi.priv.tfa.orderflow.kernel.product.views.ProductView}.
+ * Implémente la logique d'acceptation/ignorance selon la version (séquence)
+ * et le statut courant de la vue (active/retired).
  */
 @ApplicationScoped
 public class ProductViewProjector implements Projector<ProductView, ProductEventV1Envelope<?>> {
@@ -43,7 +48,7 @@ public class ProductViewProjector implements Projector<ProductView, ProductEvent
 		if (current.isPresent() && current.get().getStatus() == ProductLifecycle.ACTIVE) {
 			return ProjectionResult.failed("Product already exists and is active");
 		}
-		ProductView newView = ProductView.Builder()
+		ProductView newView = ProductView.builder()
 				.id(new ProductId(ev.event().productId().value()))
 				.version(ev.sequence())
 				.skuId(new SkuId(ev.event().payload().skuId()))
@@ -70,7 +75,7 @@ public class ProductViewProjector implements Projector<ProductView, ProductEvent
 		if (ev.sequence() <= current.get().getVersion()) {
 			return ProjectionResult.noOp("Stale retirement ignored");
 		}
-		ProductView newView = ProductView.Builder()
+		ProductView newView = ProductView.builder()
 				.with(current.get())
 				.version(ev.sequence())
 				.status(ProductLifecycle.RETIRED)
@@ -92,7 +97,7 @@ public class ProductViewProjector implements Projector<ProductView, ProductEvent
 		if (ev.sequence() <= current.get().getVersion()) {
 			return ProjectionResult.noOp("Stale name update ignored");
 		}
-		ProductView newView = ProductView.Builder()
+		ProductView newView = ProductView.builder()
 				.with(current.get())
 				.version(ev.sequence())
 				.name(ev.event().payload().newName())
@@ -114,7 +119,7 @@ public class ProductViewProjector implements Projector<ProductView, ProductEvent
 		if (ev.sequence() <= current.get().getVersion()) {
 			return ProjectionResult.noOp("Stale description update ignored");
 		}
-		ProductView newView = ProductView.Builder()
+		ProductView newView = ProductView.builder()
 				.with(current.get())
 				.version(ev.sequence())
 				.description(ev.event().payload().newDescription())
@@ -128,8 +133,8 @@ public class ProductViewProjector implements Projector<ProductView, ProductEvent
 		return ProjectionResult.projected(newView);
 	}
 
-	private static List<ProductViewEvent> mergeEvents(List<ProductViewEvent> existingEvents,
-			ProductViewEvent newEvent) {
+	    private static List<ProductViewEvent> mergeEvents(final List<ProductViewEvent> existingEvents,
+		    final ProductViewEvent newEvent) {
 		return Stream.concat(existingEvents.stream(),
 				Stream.of(newEvent))
 				.sorted(Comparator.comparingLong(ProductViewEvent::getSequence))

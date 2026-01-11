@@ -16,6 +16,10 @@ import jakarta.transaction.Transactional;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Implémentation JPA du référentiel Outbox utilisant Panache. Fournit les
+ * opérations de base (publish, fetch, delete, markFailed) pour gérer les
+ * entrées outbox et les rejouer en batchs avec retry.
  */
 
 @ApplicationScoped
@@ -29,10 +33,10 @@ public class JpaOutboxRepository implements PanacheRepository<OutboxEntity>, Out
 		persist(entity);
 	}
 
-	@Override
-	@SuppressWarnings("unchecked")
-	public List<OutboxEntity> fetchReadyByAggregateTypeOrderByAggregateVersion(String aggregateType, int limit,
-			int maxRetries) {
+	    @Override
+	    @SuppressWarnings("unchecked")
+	    public List<OutboxEntity> fetchReadyByAggregateTypeOrderByAggregateVersion(final String aggregateType, final int limit,
+		    final int maxRetries) {
 		return (List<OutboxEntity>) getEntityManager()
 				.createNativeQuery(SQL_FETCH_QUERY, OutboxEntity.class)
 				.setParameter("aggregateTypes", aggregateType)
@@ -43,23 +47,23 @@ public class JpaOutboxRepository implements PanacheRepository<OutboxEntity>, Out
 
 	@Transactional
 	@Override
-	public void delete(OutboxEntity entity) {
+	public void delete(final OutboxEntity entity) {
 		deleteById(entity.getId());
 	}
 
 	@Override
-	public void markFailed(OutboxEntity entity, String err) {
+	public void markFailed(final OutboxEntity entity, final String err) {
 		markFailed(entity, err, DEFAULT_DELAY_MS);
 	}
 
 	@Transactional
 	@Override
-	public void markFailed(OutboxEntity entity, String err, int delayMs) {
+	public void markFailed(final OutboxEntity entity, final String err, final int delayMs) {
 		update("lastError = ?1, nextAttemptAt = ?2, attempts = attempts + 1 WHERE id = ?3",
 				err, Instant.now().plusMillis(delayMs), entity.getId());
 	}
 
-	private static String loadSQLQueryFromFile(String classpath) {
+	private static String loadSQLQueryFromFile(final String classpath) {
 		try (InputStream is = JpaOutboxRepository.class.getResourceAsStream(classpath)) {
 			return new String(is.readAllBytes(), StandardCharsets.UTF_8);
 		} catch (IOException e) {

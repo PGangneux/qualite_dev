@@ -10,6 +10,11 @@ import jakarta.enterprise.context.ApplicationScoped;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Simple broadcaster en mémoire pour diffuser des éléments de flux
+ * {@link org.ormi.priv.tfa.orderflow.contracts.productregistry.v1.read.ProductStreamElementDto}
+ * aux abonnés via {@link io.smallrye.mutiny.Multi}. Utilisé par la couche de
+ * lecture pour propager en temps réel les événements projetés.
  */
 
 @ApplicationScoped

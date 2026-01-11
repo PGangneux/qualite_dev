@@ -9,6 +9,10 @@ import org.ormi.priv.tfa.orderflow.kernel.product.views.ProductView;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Contrat de lecture pour la projection ProductView. Fournit les opérations
+ * de sauvegarde, recherche par id/sku et requêtes paginées avec filtrage
+ * par motif de SKU.
  */
 
 public interface ProductViewRepository {

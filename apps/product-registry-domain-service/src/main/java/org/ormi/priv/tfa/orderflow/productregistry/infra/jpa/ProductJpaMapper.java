@@ -10,6 +10,10 @@ import org.ormi.priv.tfa.orderflow.kernel.product.SkuIdMapper;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * MapStruct mapper pour convertir entre l'entité JPA {@link ProductEntity}
+ * et l'agrégat domaine {@link org.ormi.priv.tfa.orderflow.kernel.Product}.
+ * Utilise des mappers auxiliaires pour les identifiants et SKU.
  */
 
 @Mapper(
