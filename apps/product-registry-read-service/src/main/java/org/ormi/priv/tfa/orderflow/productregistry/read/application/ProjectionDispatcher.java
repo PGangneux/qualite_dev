@@ -19,6 +19,11 @@ import jakarta.transaction.Transactional;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Dispatcher de projections : route les événements d'un {@code ProductEventV1Envelope}
+ * vers le projecteur approprié, applique la projection sur la vue de lecture
+ * (ProductView) et persiste la projection lors du succès. Publie aussi un
+ * élément de flux via {@link org.ormi.priv.tfa.orderflow.productregistry.read.application.ProductEventBroadcaster}.
  */
 
 @ApplicationScoped

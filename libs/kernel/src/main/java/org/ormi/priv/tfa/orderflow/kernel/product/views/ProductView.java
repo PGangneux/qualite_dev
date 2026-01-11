@@ -17,6 +17,12 @@ import lombok.Getter;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Projection de lecture consolidant l'état visible d'un produit pour les
+ * scénarios de consultation. Contient les informations immuables/normées
+ * exposées aux couches de présentation (id, sku, nom, description, statut,
+ * événements et références de catalogues) ainsi que les timestamps de création
+ * et de mise à jour.
  */
 
 @Getter
@@ -67,7 +73,7 @@ public class ProductView {
         this.updatedAt = updatedAt;
     }
 
-    public static ProductViewBuilder Builder() {
+    public static ProductViewBuilder builder() {
         return new ProductViewBuilder();
     }
 

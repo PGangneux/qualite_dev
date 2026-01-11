@@ -1,0 +1,2 @@
+mkdir -p apps/store-front-e2e/cypress/support
+touch apps/store-front-e2e/cypress/support/e2e.js

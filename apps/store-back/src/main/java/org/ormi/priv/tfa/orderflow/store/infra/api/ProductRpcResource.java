@@ -29,6 +29,11 @@ import jakarta.ws.rs.core.Response.Status;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Resource REST exposant des endpoints RPC pour le front-store. Cette classe
+ * compose/convertit les DTOs contractuels et appelle les clients REST des
+ * services de domaine et de lecture pour réaliser les opérations produit
+ * (enregistrement, mise à jour, consultation, retrait, recherche).
  */
 
 @Path("/products")

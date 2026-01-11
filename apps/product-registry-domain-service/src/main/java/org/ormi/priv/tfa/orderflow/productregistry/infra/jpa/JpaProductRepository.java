@@ -17,6 +17,10 @@ import jakarta.transaction.Transactional;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Implémentation JPA du référentiel Product utilisant Panache. Fournit
+ * les opérations CRUD et les requêtes spécifiques (findBySkuId, existsBySkuId)
+ * pour la persistance de l'agrégat Product.
  */
 
 @ApplicationScoped

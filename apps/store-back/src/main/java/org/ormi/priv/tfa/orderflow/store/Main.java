@@ -6,6 +6,10 @@ import io.quarkus.runtime.annotations.QuarkusMain;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Entrypoint Quarkus pour l'application Store Back (BFF).
+ * Utilisé pour démarrer Quarkus en mode développement et maintenir
+ * le processus en attente pour le live coding.
  */
 
 @QuarkusMain

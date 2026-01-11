@@ -8,6 +8,9 @@ import org.ormi.priv.tfa.orderflow.kernel.product.SkuId;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Contrat de persistance pour l'agrégat Product. Fournit les opérations
+ * de sauvegarde, récupération et existence par identifiant ou SKU.
  */
 
 public interface ProductRepository {

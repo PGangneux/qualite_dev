@@ -34,6 +34,11 @@ import jakarta.transaction.Transactional;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Poller partitionné consommant l'outbox en batchs pour appliquer les
+ * projections côté lecture. Il partitionne le traitement par identifiant
+ * d'agrégat pour garantir l'ordre par agrégat et gère les retries/blocking
+ * en cas d'erreurs de projection.
  */
 
 @ApplicationScoped

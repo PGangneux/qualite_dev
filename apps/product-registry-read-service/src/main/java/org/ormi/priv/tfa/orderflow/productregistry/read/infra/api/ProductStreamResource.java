@@ -4,6 +4,10 @@ import jakarta.ws.rs.Path;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Resource REST pour le streaming d'événements produit (Exercice 5).
+ * À implémenter : endpoint SSE pour abonner les clients aux flux d'événements
+ * en temps réel via Multi de SmallRye Mutiny.
  */
 
 @Path("/products")

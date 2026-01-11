@@ -9,6 +9,9 @@ import org.ormi.priv.tfa.orderflow.kernel.product.SkuIdMapper;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * MapStruct mapper pour convertir les DTOs contractuels (RegisterProductCommandDto)
+ * vers les commandes métier (RegisterProductCommand) et vice-versa.
  */
 
 @Mapper(

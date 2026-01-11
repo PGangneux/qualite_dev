@@ -7,6 +7,7 @@ import java.util.stream.StreamSupport;
 /**
  * Projector interface for projecting events onto a state.
  * 
+ * @param <S> le type de l’état projeté ou de la vue matérialisée
  * @author Thibaud FAURIE
  */
 public interface Projector<S, E extends EventEnvelope<? extends DomainEvent>> {
@@ -17,7 +18,7 @@ public interface Projector<S, E extends EventEnvelope<? extends DomainEvent>> {
      * @param ev      the event to project
      * @return the projected state
      */
-    ProjectionResult<S> project(Optional<S> current, E ev);
+    ProjectionResult<S> project(final Optional<S> current, final E ev);
 
     /**
      * Projects a list of events onto the current state.
@@ -26,7 +27,7 @@ public interface Projector<S, E extends EventEnvelope<? extends DomainEvent>> {
      * @param events  the events to project
      * @return the projected state
      */
-    default ProjectionResult<S> projectAll(Optional<S> current, Iterable<E> events) {
+    default ProjectionResult<S> projectAll(final Optional<S> current, final Iterable<E> events) {
         return projectAll(current, events, Optional.empty());
     }
 
@@ -38,7 +39,7 @@ public interface Projector<S, E extends EventEnvelope<? extends DomainEvent>> {
      * @param initialVersion the initial version
      * @return the projected state
      */
-    default ProjectionResult<S> projectAll(Optional<S> current, Iterable<E> events, Long initialVersion) {
+    default ProjectionResult<S> projectAll(final Optional<S> current, final Iterable<E> events, final Long initialVersion) {
         return projectAll(current, events, Optional.of(initialVersion));
     }
 
@@ -50,10 +51,10 @@ public interface Projector<S, E extends EventEnvelope<? extends DomainEvent>> {
      * @param initialVersion the initial version
      * @return the projected state
      */
-    default ProjectionResult<S> projectAll(Optional<S> current, Iterable<E> events,
-            Optional<Long> initialVersion) {
+        default ProjectionResult<S> projectAll(final Optional<S> current, final Iterable<E> events,
+            final Optional<Long> initialVersion) {
         Acc<S> init = new Acc<>(ProjectionResult.projected(current.orElse(null)),
-                initialVersion.orElse(0L));
+            initialVersion.orElse(0L));
 
         return StreamSupport.stream(events.spliterator(), false)
                 .reduce(
@@ -108,7 +109,7 @@ public interface Projector<S, E extends EventEnvelope<? extends DomainEvent>> {
          * @param projectedState the projected state
          * @param err            the error message, if any
          */
-        private ProjectionResult(S projectedState, String err, String noopReason) {
+        private ProjectionResult(final S projectedState, final String err, final String noopReason) {
             this.projectedState = projectedState;
             this.err = err;
             this.noopReason = noopReason;
@@ -121,7 +122,7 @@ public interface Projector<S, E extends EventEnvelope<? extends DomainEvent>> {
          * @param projectedState the projected state
          * @return a successful projection result
          */
-        public static <S> ProjectionResult<S> projected(S projectedState) {
+        public static <S> ProjectionResult<S> projected(final S projectedState) {
             return new ProjectionResult<>(projectedState, null, null);
         }
 
@@ -132,7 +133,7 @@ public interface Projector<S, E extends EventEnvelope<? extends DomainEvent>> {
          * @param err the error message
          * @return a failed projection result
          */
-        public static <S> ProjectionResult<S> failed(String err) {
+        public static <S> ProjectionResult<S> failed(final String err) {
             return new ProjectionResult<>(null, err, null);
         }
 
@@ -143,7 +144,7 @@ public interface Projector<S, E extends EventEnvelope<? extends DomainEvent>> {
          * @param noopReason the reason why the projection was a no-op
          * @return a no-op projection result
          */
-        public static <S> ProjectionResult<S> noOp(String noopReason) {
+        public static <S> ProjectionResult<S> noOp(final String noopReason) {
             return new ProjectionResult<>(null, null, noopReason);
         }
 
@@ -210,9 +211,9 @@ public interface Projector<S, E extends EventEnvelope<? extends DomainEvent>> {
          * @return a new projection result with the mapped value, or the original error
          *         if failed
          */
-        public ProjectionResult<S> map(Function<S, S> f) {
+        public ProjectionResult<S> map(final Function<S, S> f) {
             return isSuccess() ? projected(f.apply(projectedState))
-                    : failed(err);
+                : failed(err);
         }
 
         /**
@@ -223,9 +224,9 @@ public interface Projector<S, E extends EventEnvelope<? extends DomainEvent>> {
          * @return a new projection result with the mapped value, or the original error
          *         if failed
          */
-        public <T> ProjectionResult<T> flatMap(Function<S, ProjectionResult<T>> f) {
+        public <T> ProjectionResult<T> flatMap(final Function<S, ProjectionResult<T>> f) {
             return isSuccess() ? f.apply(projectedState)
-                    : failed(err);
+                : failed(err);
         }
     }
 }

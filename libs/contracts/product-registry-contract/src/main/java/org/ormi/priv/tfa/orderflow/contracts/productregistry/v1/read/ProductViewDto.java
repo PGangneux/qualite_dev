@@ -9,6 +9,10 @@ import com.fasterxml.jackson.annotation.JsonValue;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * DTO contractuel pour la vue produit en lecture. Contient les informations
+ * publiques (id, sku, nom, description, statut) et les historiques
+ * (événements, catalogues, timestamps).
  */
 
 public record ProductViewDto(

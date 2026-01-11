@@ -13,6 +13,10 @@ import lombok.Getter;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Vue condensée d'un produit utilisée pour les listes et les résumés.
+ * Contient uniquement les informations essentielles (id, sku, nom, statut
+ * et nombre de catalogues) pour réduire le volume transmis aux clients.
  */
 
 @Getter
@@ -43,7 +47,7 @@ public class ProductSummary {
         this.catalogs = catalogs;
     }
 
-    public static ProductSummaryBuilder Builder() {
+    public static ProductSummaryBuilder builder() {
         return new ProductSummaryBuilder();
     }
 

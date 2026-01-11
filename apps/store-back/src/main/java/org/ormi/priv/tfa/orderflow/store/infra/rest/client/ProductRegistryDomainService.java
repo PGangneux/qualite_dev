@@ -15,6 +15,10 @@ import jakarta.ws.rs.PathParam;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Client REST pour appeler le service de domaine (command side) du Product
+ * Registry. Utilisé par le BFF pour envoyer des commandes d'enregistrement,
+ * de mise à jour ou de retrait de produit.
  */
 
 @ApplicationScoped

@@ -17,6 +17,11 @@ import lombok.Getter;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Représente l'agrégat métier "Product" avec ses invariants et opérations
+ * (create, updateName, updateDescription, retire). Les méthodes retournent
+ * des {@code EventEnvelope} encapsulant les événements de domaine générés
+ * et la version de l'agrégat.
  */
 
 @Getter
@@ -36,13 +41,13 @@ public class Product {
     @NotNull
     private Long version;
 
-    private Product(
-            ProductId id,
-            String name,
-            String description,
-            SkuId skuId,
-            ProductLifecycle status,
-            Long version) {
+        private Product(
+            final ProductId id,
+            final String name,
+            final String description,
+            final SkuId skuId,
+            final ProductLifecycle status,
+            final Long version) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -51,11 +56,11 @@ public class Product {
         this.version = version;
     }
 
-    public static Product create(
-            String name,
-            String description,
-            SkuId skuId) {
-        return Builder()
+        public static Product create(
+            final String name,
+            final String description,
+            final SkuId skuId) {
+        return builder()
                 .id(ProductId.newId())
                 .name(name)
                 .description(description)
@@ -65,11 +70,11 @@ public class Product {
                 .build();
     }
 
-    public static ProductBuilder Builder() {
+    public static ProductBuilder builder() {
         return new ProductBuilder();
     }
 
-    public EventEnvelope<ProductNameUpdated> updateName(String name) {
+    public EventEnvelope<ProductNameUpdated> updateName(final String name) {
         if (!canUpdateDetails(this)) {
             throw new IllegalStateException("Cannot update a retired product");
         }
@@ -84,7 +89,7 @@ public class Product {
         return EventEnvelope.with(new ProductNameUpdated(this.id, oldName, this.name), this.version);
     }
 
-    public EventEnvelope<ProductDescriptionUpdated> updateDescription(String description) {
+    public EventEnvelope<ProductDescriptionUpdated> updateDescription(final String description) {
         if (!canUpdateDetails(this)) {
             throw new IllegalStateException("Cannot update the product");
         }
@@ -127,32 +132,32 @@ public class Product {
         private ProductLifecycle status;
         private Long version;
 
-        public ProductBuilder id(ProductId id) {
+        public ProductBuilder id(final ProductId id) {
             this.id = id;
             return this;
         }
 
-        public ProductBuilder name(String name) {
+        public ProductBuilder name(final String name) {
             this.name = name;
             return this;
         }
 
-        public ProductBuilder description(String description) {
+        public ProductBuilder description(final String description) {
             this.description = description;
             return this;
         }
 
-        public ProductBuilder skuId(SkuId skuId) {
+        public ProductBuilder skuId(final SkuId skuId) {
             this.skuId = skuId;
             return this;
         }
 
-        public ProductBuilder status(ProductLifecycle status) {
+        public ProductBuilder status(final ProductLifecycle status) {
             this.status = status;
             return this;
         }
 
-        public ProductBuilder version(Long version) {
+        public ProductBuilder version(final Long version) {
             this.version = version;
             return this;
         }

@@ -18,6 +18,10 @@ import lombok.Setter;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Entité JPA représentant la table {@code domain.products} pour la
+ * persistance de l'agrégat Product. Les colonnes reflètent les champs
+ * du domaine (id, name, description, sku_id, status, version).
  */
 
 @Getter

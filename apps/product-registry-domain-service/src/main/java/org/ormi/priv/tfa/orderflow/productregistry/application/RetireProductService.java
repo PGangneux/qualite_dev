@@ -16,6 +16,11 @@ import jakarta.transaction.Transactional;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Service applicatif chargé de traiter la commande de retrait d'un produit.
+ * Il récupère l'agrégat, invoque l'opération de domaine {@code retire()},
+ * persiste l'agrégat, append l'événement au journal et publie une entrée
+ * dans l'outbox pour diffusion asynchrone.
  */
 @ApplicationScoped
 public class RetireProductService {
@@ -36,7 +41,7 @@ public class RetireProductService {
         // Append event to the log
         final EventLogEntity persistedEvent = eventLog.append(evt);
         // Publish outbox
-        outbox.publish(OutboxEntity.Builder()
+        outbox.publish(OutboxEntity.builder()
                 .sourceEvent(persistedEvent)
                 .build());
     }

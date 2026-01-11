@@ -5,6 +5,11 @@ import org.ormi.priv.tfa.orderflow.kernel.product.SkuId;
 
 /**
  * TODO: Complete Javadoc
+ *
+ * Représente les commandes (Command) du domaine produit. Chaque {@code record}
+ * correspond à une intention mutative (enregistrer, retirer, modifier le nom
+ * ou la description). Ces objets sont envoyés aux services applicatifs qui
+ * effectuent les modifications et publient les événements.
  */
 
 public sealed interface ProductCommand {
